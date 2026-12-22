@@ -1,0 +1,18 @@
+# Solo para las pruebas del sitio (pytest y ruff). El sitio no necesita Python para funcionar.
+[project]
+name = "gaap72-github-io"
+version = "1.0.0"
+description = "Sitio de portafolio de Gaap72 para GitHub Pages"
+authors = [{ name = "Genaro Aurelio Antonio Pacheco" }]
+license = "MIT"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
