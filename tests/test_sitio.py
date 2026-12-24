@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Genaro Aurelio Antonio Pacheco (Gaap72)
+# SPDX-License-Identifier: MIT
+# https://github.com/Gaap72/gaap72.github.io · gaap72-fp-c1f2d8ba8c
 """Pruebas del sitio estático: HTML bien formado, enlaces, traducciones, accesibilidad y privacidad.
 
 Solo usan la biblioteca estándar (html.parser), igual que el sitio, que no tiene dependencias.
@@ -246,6 +249,8 @@ def test_sin_recursos_externos_en_css_y_js():
         assert not re.search(r"url\(\s*['\"]?(?:https?:)?//", contenido), hoja.name
     for script in RAIZ.glob("js/*.js"):
         contenido = script.read_text(encoding="utf-8")
+        # La única URL permitida es la de la firma de autoría (texto, no carga nada).
+        contenido = contenido.replace("https://github.com/Gaap72/gaap72.github.io", "")
         assert not re.search(r"https?://", contenido), f"{script.name}: contiene una URL"
         for llamada in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "import("):
             assert llamada not in contenido, f"{script.name}: usa {llamada}"

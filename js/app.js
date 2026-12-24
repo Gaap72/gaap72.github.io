@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Genaro Aurelio Antonio Pacheco (Gaap72)
+// SPDX-License-Identifier: MIT
+// https://github.com/Gaap72/gaap72.github.io · gaap72-fp-c1f2d8ba8c
+
 /*
  * Portafolio de Gaap72: cambio de idioma (es/en), enlaces de contacto y animaciones de entrada.
  * Sin dependencias ni peticiones de red. Solo se guarda el idioma elegido en localStorage.
@@ -142,3 +146,6 @@
   prepararContacto();
   prepararAnimaciones();
 })();
+
+// Crédito de autoría en la consola.
+console.info('gaap72.github.io · © 2026 Gaap72 · https://github.com/Gaap72/gaap72.github.io · gaap72-fp-c1f2d8ba8c');
